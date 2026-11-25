@@ -3,10 +3,10 @@ import { Mail, MapPin, Phone } from "lucide-react";
 
 import logo from "@/assets/logo.png";
 import { Button } from "@/components/ui/button";
-import { whatsappUrl } from "@/lib/enquiry";
 import { COMPANY, NAV_LINKS, OTHER_SERVICES, PRODUCTS } from "@/lib/site";
 
 import { WhatsAppIcon } from "./WhatsAppIcon";
+import { WhatsAppLink } from "./WhatsAppLink";
 
 const linkClass = "text-sm text-ink-muted transition-colors hover:text-primary";
 
@@ -27,9 +27,9 @@ export function SiteFooter() {
             maintenance and inspection services — based in {COMPANY.location}.
           </p>
           <Button asChild variant="whatsapp" className="mt-6">
-            <a href={whatsappUrl(`Hello ${COMPANY.name}, I would like to enquire.`)} target="_blank" rel="noopener noreferrer">
+            <WhatsAppLink>
               <WhatsAppIcon /> Chat on WhatsApp
-            </a>
+            </WhatsAppLink>
           </Button>
         </div>
 

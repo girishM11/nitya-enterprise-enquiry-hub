@@ -3,11 +3,12 @@ import { useId, useState, type FormEvent, type ReactNode } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import { buildEnquiryMessage, enquirySchema, whatsappUrl } from "@/lib/enquiry";
+import { buildEnquiryMessage, enquirySchema, whatsappUrlForDevice } from "@/lib/enquiry";
 import { EQUIPMENT_OPTIONS, SERVICE_OPTIONS } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 import { WhatsAppIcon } from "./WhatsAppIcon";
+import { WhatsAppLink } from "./WhatsAppLink";
 
 type Values = {
   fullName: string;
@@ -41,7 +42,7 @@ export function EnquiryForm({ defaults, title = "Send an enquiry" }: { defaults?
   const uid = useId();
   const [values, setValues] = useState<Values>({ ...EMPTY, ...defaults });
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
-  const [sentUrl, setSentUrl] = useState<string | null>(null);
+  const [sentMessage, setSentMessage] = useState<string | null>(null);
 
   const set = (field: Field) => (value: string) => {
     setValues((v) => ({ ...v, [field]: value }));
@@ -68,32 +69,38 @@ export function EnquiryForm({ defaults, title = "Send an enquiry" }: { defaults?
       if (first) document.getElementById(`${uid}-${first}`)?.focus();
       return;
     }
-    const url = whatsappUrl(buildEnquiryMessage(result.data));
-    setSentUrl(url);
-    window.open(url, "_blank", "noopener,noreferrer");
-    toast.success("Enquiry ready — send it in WhatsApp to reach us.");
+    const message = buildEnquiryMessage(result.data);
+    setSentMessage(message);
+    // Opened directly inside the click so browsers don't treat it as a blocked popup.
+    const opened = window.open(whatsappUrlForDevice(message), "_blank");
+    if (opened) {
+      opened.opener = null;
+      toast.success("Enquiry ready — review it in WhatsApp and press send.");
+    } else {
+      toast.info("Tap “Open WhatsApp” to review and send your enquiry.");
+    }
   };
 
-  if (sentUrl) {
+  if (sentMessage) {
     return (
       <div role="status" className="rounded-xl border border-border bg-card p-8 text-center shadow-card sm:p-12">
         <CheckCircle2 className="mx-auto size-14 text-whatsapp" aria-hidden="true" />
         <h2 className="mt-5 text-2xl font-extrabold">Your enquiry is ready to send</h2>
         <p className="mx-auto mt-3 max-w-md text-muted-foreground">
-          WhatsApp should have opened with your details filled in. Press send there to reach us. If it didn't open,
+          WhatsApp should have opened with your details filled in. Review the message and press send there to reach us. If it didn't open,
           use the button below.
         </p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Button asChild variant="whatsapp" size="xl">
-            <a href={sentUrl} target="_blank" rel="noopener noreferrer">
+            <WhatsAppLink message={sentMessage}>
               <WhatsAppIcon /> Open WhatsApp
-            </a>
+            </WhatsAppLink>
           </Button>
           <Button
             variant="outline"
             size="xl"
             onClick={() => {
-              setSentUrl(null);
+              setSentMessage(null);
               setValues({ ...EMPTY, ...defaults });
             }}
           >

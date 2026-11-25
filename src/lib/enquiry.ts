@@ -23,24 +23,51 @@ export const enquirySchema = z.object({
 
 export type Enquiry = z.infer<typeof enquirySchema>;
 
+/** Pre-filled greeting used by every general "chat on WhatsApp" button. */
+export const WELCOME_MESSAGE = `Hello ${COMPANY.name}, I would like to enquire about your equipment and services.`;
+
 export function buildEnquiryMessage(e: Enquiry): string {
   const lines = [
-    `New enquiry for ${COMPANY.name}`,
+    `*New enquiry for ${COMPANY.name}*`,
     "",
-    `Name: ${e.fullName}`,
-    e.company ? `Company: ${e.company}` : null,
-    `Mobile: ${e.mobile}`,
-    `Email: ${e.email}`,
-    `Service required: ${e.service}`,
-    `Equipment required: ${e.equipment}`,
-    `Rental or purchase: ${e.mode}`,
-    `Project location: ${e.location}`,
-    e.message ? `Message: ${e.message}` : null,
+    `*Name:* ${e.fullName}`,
+    e.company ? `*Company:* ${e.company}` : null,
+    `*Mobile:* ${e.mobile}`,
+    `*Email:* ${e.email}`,
+    `*Service required:* ${e.service}`,
+    `*Equipment required:* ${e.equipment}`,
+    `*Rental or purchase:* ${e.mode}`,
+    `*Project location:* ${e.location}`,
+    e.message ? `*Message:* ${e.message}` : null,
   ];
   return lines.filter((l): l is string => l !== null).join("\n");
 }
 
-export function whatsappUrl(text?: string): string {
+export type WhatsAppTarget = "app" | "web";
+
+/**
+ * "app" is the universal wa.me link (opens the WhatsApp app on phones);
+ * "web" goes straight to WhatsApp Web for desktop browsers.
+ */
+export function whatsappUrl(text?: string, target: WhatsAppTarget = "app"): string {
+  const query = text ? `text=${encodeURIComponent(text)}` : "";
+  if (target === "web") {
+    return `https://web.whatsapp.com/send?phone=${COMPANY.whatsappNumber}${query ? `&${query}` : ""}`;
+  }
   const base = `https://wa.me/${COMPANY.whatsappNumber}`;
-  return text ? `${base}?text=${encodeURIComponent(text)}` : base;
+  return query ? `${base}?${query}` : base;
+}
+
+/** Phones and tablets get the app link; everything else gets WhatsApp Web. */
+export function whatsappTarget(userAgent: string, maxTouchPoints = 0): WhatsAppTarget {
+  if (/Android|iPhone|iPad|iPod|Mobile|Opera Mini|IEMobile/i.test(userAgent)) return "app";
+  // iPadOS reports itself as a Mac but has a touch screen.
+  if (/Macintosh/i.test(userAgent) && maxTouchPoints > 1) return "app";
+  return "web";
+}
+
+/** The right WhatsApp link for the visitor's current device (browser only). */
+export function whatsappUrlForDevice(text?: string): string {
+  if (typeof navigator === "undefined") return whatsappUrl(text);
+  return whatsappUrl(text, whatsappTarget(navigator.userAgent, navigator.maxTouchPoints));
 }

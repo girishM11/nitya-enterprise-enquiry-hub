@@ -6,8 +6,8 @@ import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
+import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 import { Button } from "@/components/ui/button";
-import { whatsappUrl } from "@/lib/enquiry";
 import { COMPANY, EQUIPMENT_OPTIONS, SERVICE_OPTIONS } from "@/lib/site";
 
 const TITLE = "Contact Us — Get a Quote | NITYA ENTERPRISES";
@@ -102,9 +102,9 @@ function Contact() {
 
               <div className="mt-8 grid gap-3">
                 <Button asChild variant="whatsapp" size="xl">
-                  <a href={whatsappUrl(`Hello ${COMPANY.name}, I would like to enquire.`)} target="_blank" rel="noopener noreferrer">
+                  <WhatsAppLink>
                     <WhatsAppIcon /> Chat on WhatsApp
-                  </a>
+                  </WhatsAppLink>
                 </Button>
                 <Button asChild variant="hero" size="xl">
                   <a href={COMPANY.phoneHref}>

@@ -2,11 +2,11 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Phone } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { whatsappUrl } from "@/lib/enquiry";
 import { COMPANY } from "@/lib/site";
 
 import { Reveal } from "./Reveal";
 import { WhatsAppIcon } from "./WhatsAppIcon";
+import { WhatsAppLink } from "./WhatsAppLink";
 
 export function CtaBand({
   title = "Tell us what your site needs.",
@@ -33,9 +33,9 @@ export function CtaBand({
                   </Link>
                 </Button>
                 <Button asChild variant="whatsapp" size="xl">
-                  <a href={whatsappUrl(`Hello ${COMPANY.name}, I would like to enquire.`)} target="_blank" rel="noopener noreferrer">
+                  <WhatsAppLink>
                     <WhatsAppIcon /> WhatsApp
-                  </a>
+                  </WhatsAppLink>
                 </Button>
                 <Button asChild variant="onDark" size="xl">
                   <a href={COMPANY.phoneHref}>
