@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Company facts, product/service lists and nav live only in `src/lib/site.ts`; pages read from it. Why: one place to correct details.
+- Unknown specs, prices and availability use the `ON_REQUEST` placeholder, never invented values. Why: the owner forbids made-up facts.
+- Enquiry validation and the WhatsApp message are pure functions in `src/lib/enquiry.ts` with tests beside them. Why: the hand-off is the only "backend".
+- The site is frontend-only; forms hand off to WhatsApp via `wa.me`. Why: no server needed for version one.
+- Shared page pieces live in `src/components/site/`; colours and motion come from tokens in `src/styles.css`. Why: visual consistency.
