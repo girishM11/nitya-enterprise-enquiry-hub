@@ -1,13 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
-import heroImg from "@/assets/scissor-lift.jpg";
 import { CtaBand } from "@/components/site/CtaBand";
 import { PageHero } from "@/components/site/PageHero";
+import { usePreferences } from "@/components/site/PreferencesProvider";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Button } from "@/components/ui/button";
+import { SITE_IMAGES } from "@/lib/images";
 import { RENTAL_PRODUCTS } from "@/lib/site";
 
 const TITLE = "Rental Services — Boom Lift, Scissor Lift & Crane Rental | NITYA ENTERPRISES";
@@ -36,17 +37,18 @@ const STEPS = [
 ];
 
 function Rental() {
+  const { t } = usePreferences();
   return (
     <>
       <PageHero
-        eyebrow="Rental Services"
-        title="Equipment on rent, for as long as you need it."
-        text="Hire access and lifting equipment for your project without the cost of ownership."
-        image={heroImg}
+        eyebrow={t("Rental Services")}
+        title={t("Equipment on rent, for as long as you need it.")}
+        text={t("Hire access and lifting equipment for your project without the cost of ownership.")}
+        image={SITE_IMAGES.scissorLift}
       >
         <Button asChild variant="hero" size="xl">
           <Link to="/contact" search={{ mode: "Rental" }}>
-            Send a Rental Enquiry <ArrowRight aria-hidden="true" />
+            {t("Send a Rental Enquiry")} <ArrowRight aria-hidden="true" />
           </Link>
         </Button>
       </PageHero>
@@ -54,14 +56,14 @@ function Rental() {
       <section className="py-16 sm:py-24">
         <div className="container-site">
           <Reveal>
-            <SectionHeading eyebrow="Available for Rental" title="Seven rental categories.">
-              Availability changes with project demand, so we confirm it at the time of your enquiry.
+            <SectionHeading eyebrow={t("Available for Rental")} title={t("Seven rental categories.")}>
+              {t("Availability changes with project demand, so we confirm it at the time of your enquiry.")}
             </SectionHeading>
           </Reveal>
           <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {RENTAL_PRODUCTS.map((p, i) => (
-              <Reveal key={p.slug} delay={(i % 4) * 70} className="h-full">
-                <ProductCard product={{ ...p, name: `${p.name} Rental` }} actions="rental" detailed={false} />
+            {RENTAL_PRODUCTS.map((product, index) => (
+              <Reveal key={product.slug} delay={(index % 4) * 70} className="h-full">
+                <ProductCard product={product} actions="rental" detailed={false} />
               </Reveal>
             ))}
           </div>
@@ -71,15 +73,15 @@ function Rental() {
       <section className="ink-grid bg-ink py-20 sm:py-28">
         <div className="container-site">
           <Reveal>
-            <SectionHeading eyebrow="How It Works" title="The rental enquiry process." tone="dark" />
+            <SectionHeading eyebrow={t("How It Works")} title={t("The rental enquiry process.")} tone="dark" />
           </Reveal>
           <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {STEPS.map((s, i) => (
-              <li key={s.title}>
-                <Reveal delay={i * 80} className="border-t-2 border-primary pt-6">
-                  <span className="font-display text-5xl font-black text-ink-foreground/20">0{i + 1}</span>
-                  <h3 className="mt-3 text-lg font-bold text-ink-foreground">{s.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">{s.text}</p>
+            {STEPS.map((step, index) => (
+              <li key={step.title}>
+                <Reveal delay={index * 80} className="border-t-2 border-primary pt-6">
+                  <span className="font-display text-5xl font-black text-ink-foreground/20">0{index + 1}</span>
+                  <h3 className="mt-3 text-lg font-bold text-ink-foreground">{t(step.title)}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">{t(step.text)}</p>
                 </Reveal>
               </li>
             ))}

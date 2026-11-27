@@ -1,11 +1,15 @@
-import boomLift from "@/assets/boom-lift.jpg";
-import crane from "@/assets/crane.jpg";
-import duckLift from "@/assets/duck-lift.jpg";
-import manLift from "@/assets/man-lift.jpg";
-import scaffolding from "@/assets/scaffolding.jpg";
-import scissorLift from "@/assets/scissor-lift.jpg";
-import spiderLift from "@/assets/spider-lift.jpg";
-import verticalMast from "@/assets/vertical-mast.jpg";
+import { SITE_IMAGES, type ImageAsset } from "./images";
+
+const {
+  boomLift,
+  crane,
+  duckLift,
+  manLift,
+  scaffolding,
+  scissorLift,
+  spiderLift,
+  verticalMast,
+} = SITE_IMAGES;
 
 export const COMPANY = {
   name: "NITYA ENTERPRISES",
@@ -36,7 +40,7 @@ export const ON_REQUEST = "On request";
 export type Product = {
   slug: string;
   name: string;
-  image: string;
+  image: ImageAsset;
   description: string;
   /** Offered on the Rental Services page. */
   rental: boolean;

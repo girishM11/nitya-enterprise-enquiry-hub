@@ -1,13 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Mail, MapPin, Phone } from "lucide-react";
 
-import heroImg from "@/assets/crane.jpg";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { PageHero } from "@/components/site/PageHero";
+import { usePreferences } from "@/components/site/PreferencesProvider";
 import { Reveal } from "@/components/site/Reveal";
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 import { Button } from "@/components/ui/button";
+import { SITE_IMAGES } from "@/lib/images";
 import { COMPANY, EQUIPMENT_OPTIONS, SERVICE_OPTIONS } from "@/lib/site";
 
 const TITLE = "Contact Us — Get a Quote | NITYA ENTERPRISES";
@@ -17,16 +18,16 @@ const DESCRIPTION =
 type ContactSearch = { mode?: "Rental" | "Purchase"; equipment?: string; service?: string };
 
 export const Route = createFileRoute("/contact")({
-  validateSearch: (s: Record<string, unknown>): ContactSearch => {
-    const out: ContactSearch = {};
-    if (s["mode"] === "Rental" || s["mode"] === "Purchase") out.mode = s["mode"];
-    if (typeof s["equipment"] === "string" && (EQUIPMENT_OPTIONS as readonly string[]).includes(s["equipment"])) {
-      out.equipment = s["equipment"];
+  validateSearch: (search: Record<string, unknown>): ContactSearch => {
+    const output: ContactSearch = {};
+    if (search["mode"] === "Rental" || search["mode"] === "Purchase") output.mode = search["mode"];
+    if (typeof search["equipment"] === "string" && (EQUIPMENT_OPTIONS as readonly string[]).includes(search["equipment"])) {
+      output.equipment = search["equipment"];
     }
-    if (typeof s["service"] === "string" && (SERVICE_OPTIONS as readonly string[]).includes(s["service"])) {
-      out.service = s["service"];
+    if (typeof search["service"] === "string" && (SERVICE_OPTIONS as readonly string[]).includes(search["service"])) {
+      output.service = search["service"];
     }
-    return out;
+    return output;
   },
   head: () => ({
     meta: [
@@ -42,6 +43,7 @@ export const Route = createFileRoute("/contact")({
 });
 
 function Contact() {
+  const { t } = usePreferences();
   const search = Route.useSearch();
   const defaults: { mode?: string; equipment?: string; service?: string } = {};
   if (search.mode) {
@@ -54,10 +56,10 @@ function Contact() {
   return (
     <>
       <PageHero
-        eyebrow="Contact Us"
-        title="Get a quote for your project."
-        text="Send an enquiry, message us on WhatsApp, call or email — whichever is easiest for you."
-        image={heroImg}
+        eyebrow={t("Contact Us")}
+        title={t("Get a quote for your project.")}
+        text={t("Send an enquiry, message us on WhatsApp, call or email — whichever is easiest for you.")}
+        image={SITE_IMAGES.crane}
       />
 
       <section className="py-16 sm:py-24">
@@ -68,34 +70,30 @@ function Contact() {
 
           <Reveal delay={100} className="space-y-6">
             <div className="ink-grid rounded-xl bg-ink p-7 text-ink-foreground shadow-lift sm:p-9">
-              <h2 className="text-2xl font-extrabold">Reach us directly</h2>
+              <h2 className="text-2xl font-extrabold">{t("Reach us directly")}</h2>
               <ul className="mt-6 space-y-5 text-sm">
                 <li className="flex gap-4">
                   <Phone className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
                   <div>
-                    <p className="text-xs font-semibold tracking-widest text-ink-muted uppercase">Phone</p>
-                    <a href={COMPANY.phoneHref} className="mt-1 block text-base font-semibold hover:text-primary">
-                      {COMPANY.phone}
-                    </a>
+                    <p className="text-xs font-semibold tracking-widest text-ink-muted uppercase">{t("Phone")}</p>
+                    <a href={COMPANY.phoneHref} className="mt-1 block text-base font-semibold hover:text-primary">{COMPANY.phone}</a>
                     <a href={COMPANY.altPhoneHref} className="block text-base font-semibold hover:text-primary">
-                      {COMPANY.altPhone} <span className="font-normal text-ink-muted">(alternate)</span>
+                      {COMPANY.altPhone} <span className="font-normal text-ink-muted">{t("(alternate)")}</span>
                     </a>
                   </div>
                 </li>
                 <li className="flex gap-4">
                   <Mail className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
                   <div>
-                    <p className="text-xs font-semibold tracking-widest text-ink-muted uppercase">Email</p>
-                    <a href={`mailto:${COMPANY.email}`} className="mt-1 block text-base font-semibold break-all hover:text-primary">
-                      {COMPANY.email}
-                    </a>
+                    <p className="text-xs font-semibold tracking-widest text-ink-muted uppercase">{t("Email")}</p>
+                    <a href={`mailto:${COMPANY.email}`} className="mt-1 block text-base font-semibold break-all hover:text-primary">{COMPANY.email}</a>
                   </div>
                 </li>
                 <li className="flex gap-4">
                   <MapPin className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
                   <div>
-                    <p className="text-xs font-semibold tracking-widest text-ink-muted uppercase">Location</p>
-                    <p className="mt-1 text-base font-semibold">{COMPANY.location}</p>
+                    <p className="text-xs font-semibold tracking-widest text-ink-muted uppercase">{t("Location")}</p>
+                    <p className="mt-1 text-base font-semibold">{t(COMPANY.location)}</p>
                   </div>
                 </li>
               </ul>
@@ -103,17 +101,17 @@ function Contact() {
               <div className="mt-8 grid gap-3">
                 <Button asChild variant="whatsapp" size="xl">
                   <WhatsAppLink>
-                    <WhatsAppIcon /> Chat on WhatsApp
+                    <WhatsAppIcon /> {t("Chat on WhatsApp")}
                   </WhatsAppLink>
                 </Button>
                 <Button asChild variant="hero" size="xl">
                   <a href={COMPANY.phoneHref}>
-                    <Phone aria-hidden="true" /> Call Now
+                    <Phone aria-hidden="true" /> {t("Call Now")}
                   </a>
                 </Button>
                 <Button asChild variant="onDark" size="xl">
-                  <a href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(`Enquiry for ${COMPANY.name}`)}`}>
-                    <Mail aria-hidden="true" /> Email Us
+                  <a href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(`${t("Enquiry for")} ${COMPANY.name}`)}`}>
+                    <Mail aria-hidden="true" /> {t("Email Us")}
                   </a>
                 </Button>
               </div>
@@ -126,20 +124,20 @@ function Contact() {
         <div className="container-site">
           <Reveal className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="eyebrow text-primary-deep">Find Us</p>
+              <p className="eyebrow text-primary-deep">{t("Find Us")}</p>
               <h2 id="map-heading" className="mt-4 text-3xl font-extrabold sm:text-4xl">
-                {COMPANY.location}
+                {t(COMPANY.location)}
               </h2>
             </div>
             <Button asChild variant="outline" size="xl">
               <a href={COMPANY.mapLink} target="_blank" rel="noopener noreferrer">
-                <MapPin aria-hidden="true" /> Open in Google Maps
+                <MapPin aria-hidden="true" /> {t("Open in Google Maps")}
               </a>
             </Button>
           </Reveal>
           <Reveal delay={100} className="mt-8 overflow-hidden rounded-xl border border-border shadow-card">
             <iframe
-              title={`Map showing ${COMPANY.location}`}
+              title={`${t("Map showing")} ${t(COMPANY.location)}`}
               src={COMPANY.mapEmbed}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

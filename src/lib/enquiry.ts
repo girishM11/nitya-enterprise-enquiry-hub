@@ -26,19 +26,19 @@ export type Enquiry = z.infer<typeof enquirySchema>;
 /** Pre-filled greeting used by every general "chat on WhatsApp" button. */
 export const WELCOME_MESSAGE = `Hello ${COMPANY.name}, I would like to enquire about your equipment and services.`;
 
-export function buildEnquiryMessage(e: Enquiry): string {
+export function buildEnquiryMessage(e: Enquiry, t: (text: string) => string = (text) => text): string {
   const lines = [
-    `*New enquiry for ${COMPANY.name}*`,
+    `*${t("New enquiry for")} ${COMPANY.name}*`,
     "",
-    `*Name:* ${e.fullName}`,
-    e.company ? `*Company:* ${e.company}` : null,
-    `*Mobile:* ${e.mobile}`,
-    `*Email:* ${e.email}`,
-    `*Service required:* ${e.service}`,
-    `*Equipment required:* ${e.equipment}`,
-    `*Rental or purchase:* ${e.mode}`,
-    `*Project location:* ${e.location}`,
-    e.message ? `*Message:* ${e.message}` : null,
+    `*${t("Name")}:* ${e.fullName}`,
+    e.company ? `*${t("Company")}:* ${e.company}` : null,
+    `*${t("Mobile")}:* ${e.mobile}`,
+    `*${t("Email")}:* ${e.email}`,
+    `*${t("Service required")}:* ${t(e.service)}`,
+    `*${t("Equipment required")}:* ${t(e.equipment)}`,
+    `*${t("Rental or purchase")}:* ${t(e.mode)}`,
+    `*${t("Project location")}:* ${e.location}`,
+    e.message ? `*${t("Message")}:* ${e.message}` : null,
   ];
   return lines.filter((l): l is string => l !== null).join("\n");
 }

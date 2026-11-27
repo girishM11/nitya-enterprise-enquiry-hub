@@ -1,12 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Info } from "lucide-react";
 
-import heroImg from "@/assets/boom-lift.jpg";
 import { CtaBand } from "@/components/site/CtaBand";
 import { PageHero } from "@/components/site/PageHero";
+import { usePreferences } from "@/components/site/PreferencesProvider";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Reveal } from "@/components/site/Reveal";
 import { Button } from "@/components/ui/button";
+import { SITE_IMAGES } from "@/lib/images";
 import { PRODUCTS } from "@/lib/site";
 
 const TITLE = "Products — Boom Lifts, Scissor Lifts, Cranes & Scaffolding | NITYA ENTERPRISES";
@@ -28,17 +29,18 @@ export const Route = createFileRoute("/products")({
 });
 
 function Products() {
+  const { t } = usePreferences();
   return (
     <>
       <PageHero
-        eyebrow="Products"
-        title="Access and lifting equipment."
-        text="Eight equipment categories, each available to enquire about for rental or purchase."
-        image={heroImg}
+        eyebrow={t("Products")}
+        title={t("Access and lifting equipment.")}
+        text={t("Eight equipment categories, each available to enquire about for rental or purchase.")}
+        image={SITE_IMAGES.boomLift}
       >
         <Button asChild variant="hero" size="xl">
           <Link to="/contact">
-            Request a Quotation <ArrowRight aria-hidden="true" />
+            {t("Request a Quotation")} <ArrowRight aria-hidden="true" />
           </Link>
         </Button>
       </PageHero>
@@ -49,15 +51,14 @@ function Products() {
             <p className="flex items-start gap-3 rounded-lg border border-primary/40 bg-accent p-4 text-sm leading-relaxed text-accent-foreground">
               <Info className="mt-0.5 size-5 shrink-0 text-primary-deep" aria-hidden="true" />
               <span>
-                Specifications marked <strong>“On request”</strong> vary by model. We share exact figures, models and
-                current availability with your quotation. Images are illustrative.
+                {t("Specifications marked")} <strong>{t("“On request”")}</strong> {t("vary by model. We share exact figures, models and current availability with your quotation. Images are illustrative.")}
               </span>
             </p>
           </Reveal>
           <div className="mt-10 grid gap-7 md:grid-cols-2 xl:grid-cols-3">
-            {PRODUCTS.map((p, i) => (
-              <Reveal key={p.slug} delay={(i % 3) * 70} className="h-full">
-                <ProductCard product={p} />
+            {PRODUCTS.map((product, index) => (
+              <Reveal key={product.slug} delay={(index % 3) * 70} className="h-full">
+                <ProductCard product={product} />
               </Reveal>
             ))}
           </div>

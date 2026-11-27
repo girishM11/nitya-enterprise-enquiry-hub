@@ -1,14 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, CalendarClock, Headset, ShieldCheck, Smile, ThumbsUp, Wrench } from "lucide-react";
 
-import maintenanceImg from "@/assets/maintenance.jpg";
-import yardImg from "@/assets/yard.jpg";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Industries } from "@/components/site/Industries";
 import { PageHero } from "@/components/site/PageHero";
+import { usePreferences } from "@/components/site/PreferencesProvider";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
+import { SiteImage } from "@/components/site/SiteImage";
 import { Button } from "@/components/ui/button";
+import { SITE_IMAGES } from "@/lib/images";
 import { COMPANY } from "@/lib/site";
 
 const TITLE = "About Us — NITYA ENTERPRISES";
@@ -39,44 +40,41 @@ const VALUES = [
 ] as const;
 
 function About() {
+  const { t } = usePreferences();
   return (
     <>
       <PageHero
-        eyebrow="About Us"
-        title="A professional partner for access equipment."
-        text={`${COMPANY.name} is an industrial equipment rental and sales company based in ${COMPANY.location}.`}
-        image={yardImg}
+        eyebrow={t("About Us")}
+        title={t("A professional partner for access equipment.")}
+        text={`${COMPANY.name} ${t("is an industrial equipment rental and sales company based in")} ${t(COMPANY.location)}.`}
+        image={SITE_IMAGES.yard}
       />
 
       <section className="py-20 sm:py-28">
         <div className="container-site grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <Reveal>
-            <SectionHeading eyebrow="Who We Are" title="Rental, sales and service under one name.">
-              {COMPANY.name} specialises in access equipment and material handling equipment — offered on rent and
-              for sale — together with industrial services that keep machines working.
+            <SectionHeading eyebrow={t("Who We Are")} title={t("Rental, sales and service under one name.")}>
+              {COMPANY.name} {t("specialises in access equipment and material handling equipment — offered on rent and for sale — together with industrial services that keep machines working.")}
             </SectionHeading>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Our range covers man lifts, boom lifts, scissor lifts, spider lifts, duck lifts, cranes, vertical mast
-              boom lifts and aluminium scaffolding. Alongside the equipment, we provide annual maintenance contracts,
-              machine maintenance, paid technical visits and equipment inspection.
+              {t("Our range covers man lifts, boom lifts, scissor lifts, spider lifts, duck lifts, cranes, vertical mast boom lifts and aluminium scaffolding. Alongside the equipment, we provide annual maintenance contracts, machine maintenance, paid technical visits and equipment inspection.")}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild variant="hero" size="xl">
                 <Link to="/products">
-                  See our equipment <ArrowRight aria-hidden="true" />
+                  {t("See our equipment")} <ArrowRight aria-hidden="true" />
                 </Link>
               </Button>
               <Button asChild variant="outline" size="xl">
-                <Link to="/contact">Contact us</Link>
+                <Link to="/contact">{t("Contact us")}</Link>
               </Button>
             </div>
           </Reveal>
           <Reveal delay={100} className="relative">
-            <img
-              src={maintenanceImg}
-              alt="Technician inspecting the hydraulics of a scissor lift"
-              width={1400}
-              height={933}
+            <SiteImage
+              image={SITE_IMAGES.maintenance}
+              alt={t("Technician inspecting the hydraulics of a scissor lift")}
+              sizes="(min-width: 1024px) 45vw, 100vw"
               loading="lazy"
               decoding="async"
               className="aspect-[4/3] w-full rounded-xl object-cover shadow-lift"
@@ -89,17 +87,17 @@ function About() {
       <section className="bg-surface py-20 sm:py-28">
         <div className="container-site">
           <Reveal>
-            <SectionHeading eyebrow="What We Stand For" title="Six commitments behind every enquiry." />
+            <SectionHeading eyebrow={t("What We Stand For")} title={t("Six commitments behind every enquiry.")} />
           </Reveal>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {VALUES.map((v, i) => (
-              <Reveal key={v.title} delay={i * 60} className="h-full">
+            {VALUES.map((value, index) => (
+              <Reveal key={value.title} delay={index * 60} className="h-full">
                 <div className="group h-full rounded-xl border border-border bg-card p-7 shadow-card transition-all duration-500 hover:-translate-y-1 hover:border-primary/50 hover:shadow-lift">
                   <span className="inline-flex size-12 items-center justify-center rounded-lg bg-accent text-primary-deep transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
-                    <v.icon className="size-6" aria-hidden="true" />
+                    <value.icon className="size-6" aria-hidden="true" />
                   </span>
-                  <h3 className="mt-6 text-xl font-bold">{v.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{v.text}</p>
+                  <h3 className="mt-6 text-xl font-bold">{t(value.title)}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t(value.text)}</p>
                 </div>
               </Reveal>
             ))}

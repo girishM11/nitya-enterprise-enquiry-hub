@@ -1,0 +1,56 @@
+import boomLift from "@/assets/boom-lift.jpg";
+import crane from "@/assets/crane.jpg";
+import duckLift from "@/assets/duck-lift.jpg";
+import hero from "@/assets/hero.jpg";
+import industries from "@/assets/industries.jpg";
+import logo from "@/assets/logo.png";
+import maintenance from "@/assets/maintenance.jpg";
+import manLift from "@/assets/man-lift.jpg";
+import scaffolding from "@/assets/scaffolding.jpg";
+import scissorLift from "@/assets/scissor-lift.jpg";
+import spiderLift from "@/assets/spider-lift.jpg";
+import verticalMast from "@/assets/vertical-mast.jpg";
+import yard from "@/assets/yard.jpg";
+
+const responsiveUrls = import.meta.glob("../assets/responsive/*.webp", {
+  eager: true,
+  query: "?url",
+  import: "default",
+}) as Record<string, string>;
+
+export type ImageAsset = {
+  src: string;
+  srcSet: string;
+  width: number;
+  height: number;
+};
+
+function responsiveImage(src: string, name: string, width: number, height: number): ImageAsset {
+  const srcSet = [480, 768, 1200]
+    .map((size) => {
+      const url = responsiveUrls[`../assets/responsive/${name}-${size}.webp`];
+      return url ? `${url} ${size}w` : null;
+    })
+    .filter((entry): entry is string => entry !== null)
+    .join(", ");
+  return { src, srcSet, width, height };
+}
+
+/** Replace an imported file here to update it everywhere it appears on the site. */
+export const SITE_IMAGES = {
+  hero: responsiveImage(hero, "hero", 1536, 1024),
+  yard: responsiveImage(yard, "yard", 1400, 933),
+  maintenance: responsiveImage(maintenance, "maintenance", 1400, 933),
+  industries: responsiveImage(industries, "industries", 1536, 1024),
+  manLift: responsiveImage(manLift, "man-lift", 1400, 933),
+  boomLift: responsiveImage(boomLift, "boom-lift", 1400, 933),
+  scissorLift: responsiveImage(scissorLift, "scissor-lift", 1400, 933),
+  spiderLift: responsiveImage(spiderLift, "spider-lift", 1400, 933),
+  duckLift: responsiveImage(duckLift, "duck-lift", 1400, 933),
+  crane: responsiveImage(crane, "crane", 1400, 933),
+  verticalMast: responsiveImage(verticalMast, "vertical-mast", 1400, 933),
+  scaffolding: responsiveImage(scaffolding, "scaffolding", 1400, 933),
+  logo: { src: logo, srcSet: "", width: 240, height: 240 },
+} satisfies Record<string, ImageAsset>;
+
+export const FALLBACK_IMAGE = SITE_IMAGES.boomLift;

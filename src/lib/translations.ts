@@ -113,8 +113,8 @@ export const translations: Record<string, { hi: string; mr: string }> = {
     "mr": "मुख्य नेव्हिगेशन"
   },
   "Mobile": {
-    "hi": "मोबाइल नेविगेशन",
-    "mr": "मोबाइल नेव्हिगेशन"
+    "hi": "मोबाइल",
+    "mr": "मोबाइल"
   },
   "Open menu": {
     "hi": "मेन्यू खोलें",
@@ -1015,5 +1015,49 @@ export const translations: Record<string, { hi: string; mr: string }> = {
   "Project location": {
     "hi": "प्रोजेक्ट का स्थान",
     "mr": "प्रकल्पाचे ठिकाण"
+  },
+  "Mobile navigation": {
+    "hi": "मोबाइल नेविगेशन",
+    "mr": "मोबाइल नेव्हिगेशन"
+  },
+  "Access equipment and material handling equipment on rent and for sale, backed by maintenance and inspection services — based in": {
+    "hi": "रखरखाव और निरीक्षण सेवाओं के साथ किराये और बिक्री के लिए ऊँचाई पर काम करने तथा सामग्री सँभालने के उपकरण — स्थान:",
+    "mr": "देखभाल आणि तपासणी सेवांसह भाडे आणि विक्रीसाठी उंचीवर काम करण्याची तथा माल हाताळणीची उपकरणे — ठिकाण:"
+  },
+  "Why choose": {
+    "hi": "क्यों चुनें",
+    "mr": "का निवडावे"
+  },
+  "supplies access and material handling equipment on rent and for sale — backed by maintenance, inspection and technical services for industrial and construction sites.": {
+    "hi": "औद्योगिक और निर्माण कार्यस्थलों के लिए रखरखाव, निरीक्षण और तकनीकी सेवाओं के साथ किराये और बिक्री के लिए ऊँचाई पर काम करने तथा सामग्री सँभालने के उपकरण उपलब्ध कराता है।",
+    "mr": "औद्योगिक आणि बांधकाम ठिकाणांसाठी देखभाल, तपासणी आणि तांत्रिक सेवांसह भाडे आणि विक्रीसाठी उंचीवर काम करण्याची तथा माल हाताळणीची उपकरणे पुरवते."
+  },
+  "is an industrial equipment rental and sales company based in": {
+    "hi": "एक औद्योगिक उपकरण किराया और बिक्री कंपनी है, जिसका स्थान है",
+    "mr": "औद्योगिक उपकरणे भाडे आणि विक्री करणारी कंपनी आहे, जिचे ठिकाण आहे"
+  },
+  "specialises in access equipment and material handling equipment — offered on rent and for sale — together with industrial services that keep machines working.": {
+    "hi": "ऊँचाई पर काम करने और सामग्री सँभालने के उपकरणों में विशेषज्ञता रखता है — किराये और बिक्री के लिए — साथ ही मशीनों को चालू रखने वाली औद्योगिक सेवाएँ भी देता है।",
+    "mr": "उंचीवर काम करण्याची आणि माल हाताळणीची उपकरणे भाडे आणि विक्रीसाठी देते — यासोबत यंत्रे कार्यरत ठेवणाऱ्या औद्योगिक सेवाही पुरवते."
+  },
+  "We provide access equipment and material handling equipment to businesses that need to work at height safely and keep their projects moving.": {
+    "hi": "हम उन व्यवसायों को ऊँचाई पर सुरक्षित काम करने और प्रोजेक्ट को आगे बढ़ाने के लिए एक्सेस और सामग्री सँभालने के उपकरण देते हैं।",
+    "mr": "उंचीवर सुरक्षित काम करून प्रकल्प पुढे नेणाऱ्या व्यवसायांना आम्ही अॅक्सेस आणि माल हाताळणीची उपकरणे पुरवतो."
+  },
+  "Map showing": {
+    "hi": "मानचित्र पर",
+    "mr": "नकाशावरील"
+  },
+  "Enquiry for": {
+    "hi": "के लिए पूछताछ",
+    "mr": "साठी चौकशी"
+  },
+  "Why choose NITYA ENTERPRISES?": {
+    "hi": "NITYA ENTERPRISES को क्यों चुनें?",
+    "mr": "NITYA ENTERPRISES का निवडावे?"
+  },
+  "Hello NITYA ENTERPRISES, I would like to enquire about your equipment and services.": {
+    "hi": "नमस्ते NITYA ENTERPRISES, मैं आपके उपकरणों और सेवाओं के बारे में पूछताछ करना चाहता/चाहती हूँ।",
+    "mr": "नमस्कार NITYA ENTERPRISES, मला तुमच्या उपकरणांबाबत आणि सेवांबाबत चौकशी करायची आहे."
   }
 };

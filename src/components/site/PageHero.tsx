@@ -1,5 +1,9 @@
 import type { ReactNode } from "react";
 
+import type { ImageAsset } from "@/lib/images";
+
+import { SiteImage } from "./SiteImage";
+
 export function PageHero({
   eyebrow,
   title,
@@ -10,16 +14,15 @@ export function PageHero({
   eyebrow: string;
   title: string;
   text: string;
-  image: string;
+  image: ImageAsset;
   children?: ReactNode;
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-ink">
-      <img
-        src={image}
+      <SiteImage
+        image={image}
         alt=""
-        width={1536}
-        height={1024}
+        sizes="100vw"
         fetchPriority="high"
         className="absolute inset-0 -z-20 h-full w-full animate-slow-zoom object-cover"
       />
