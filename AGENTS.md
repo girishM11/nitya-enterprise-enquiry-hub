@@ -36,3 +36,6 @@ use the editor.
 - Enquiry validation and the WhatsApp message are pure functions in `src/lib/enquiry.ts` with tests beside them. Why: the hand-off is the only "backend".
 - The site is frontend-only; forms hand off to WhatsApp via `wa.me`. Why: no server needed for version one.
 - Shared page pieces live in `src/components/site/`; colours and motion come from tokens in `src/styles.css`. Why: visual consistency.
+- Browser preferences use one shared provider and a source-copy translation dictionary; persist language and theme only after hydration. Why: every page stays consistent without SSR mismatches.
+- Image imports and responsive variants live in one registry and render through `SiteImage`, with original and industrial-photo fallbacks. Why: images can be replaced without changing page layouts.
+- Decorative image parallax uses one frame-scheduled shared wrapper and stops on touch devices or reduced-motion settings. Why: scroll effects stay lightweight and accessible.

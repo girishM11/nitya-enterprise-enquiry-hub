@@ -63,7 +63,7 @@ function Contact() {
       />
 
       <section className="py-16 sm:py-24">
-        <div className="container-site grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14">
+        <div className="container-site grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-14">
           <Reveal>
             <EnquiryForm key={JSON.stringify(search)} defaults={defaults} />
           </Reveal>
@@ -74,7 +74,7 @@ function Contact() {
               <ul className="mt-6 space-y-5 text-sm">
                 <li className="flex gap-4">
                   <Phone className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-xs font-semibold tracking-widest text-ink-muted uppercase">{t("Phone")}</p>
                     <a href={COMPANY.phoneHref} className="mt-1 block text-base font-semibold hover:text-primary">{COMPANY.phone}</a>
                     <a href={COMPANY.altPhoneHref} className="block text-base font-semibold hover:text-primary">
@@ -84,14 +84,14 @@ function Contact() {
                 </li>
                 <li className="flex gap-4">
                   <Mail className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-xs font-semibold tracking-widest text-ink-muted uppercase">{t("Email")}</p>
                     <a href={`mailto:${COMPANY.email}`} className="mt-1 block text-base font-semibold break-all hover:text-primary">{COMPANY.email}</a>
                   </div>
                 </li>
                 <li className="flex gap-4">
                   <MapPin className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-xs font-semibold tracking-widest text-ink-muted uppercase">{t("Location")}</p>
                     <p className="mt-1 text-base font-semibold">{t(COMPANY.location)}</p>
                   </div>
@@ -99,7 +99,7 @@ function Contact() {
               </ul>
 
               <div className="mt-8 grid gap-3">
-                <Button asChild variant="whatsapp" size="xl">
+                <Button asChild variant="whatsapp" size="xl" className="h-auto min-h-12 whitespace-normal px-3 py-3 text-center sm:px-7">
                   <WhatsAppLink>
                     <WhatsAppIcon /> {t("Chat on WhatsApp")}
                   </WhatsAppLink>

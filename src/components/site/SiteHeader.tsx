@@ -85,7 +85,8 @@ export function SiteHeader() {
               {t("Get a Quote")} <ArrowRight aria-hidden="true" />
             </Link>
           </Button>
-          <button
+          <Button
+            variant="outline"
             type="button"
             className="inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-border text-foreground xl:hidden"
             aria-expanded={open}
@@ -94,7 +95,7 @@ export function SiteHeader() {
             onClick={() => setOpen((value) => !value)}
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
-          </button>
+          </Button>
         </div>
       </div>
 

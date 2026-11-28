@@ -1,5 +1,6 @@
 import { Check, ChevronDown, Languages, Monitor, Moon, Sun } from "lucide-react";
 
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -33,7 +34,8 @@ export function PreferenceControls({ expanded = false }: { expanded?: boolean })
     <div className={cn("flex items-center gap-2", expanded && "grid grid-cols-2")}>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <button
+          <Button
+            variant="outline"
             type="button"
             aria-label={t("Language")}
             className={cn(
@@ -44,7 +46,7 @@ export function PreferenceControls({ expanded = false }: { expanded?: boolean })
             <Languages className="size-4 text-primary-deep" aria-hidden="true" />
             <span>{expanded ? LANGUAGE_NAMES[language] : language.toUpperCase()}</span>
             <ChevronDown className="size-3.5 text-muted-foreground" aria-hidden="true" />
-          </button>
+          </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-44">
           <DropdownMenuLabel>{t("Language")}</DropdownMenuLabel>
@@ -63,7 +65,8 @@ export function PreferenceControls({ expanded = false }: { expanded?: boolean })
 
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <button
+          <Button
+            variant="outline"
             type="button"
             aria-label={t("Theme")}
             className={cn(
@@ -74,7 +77,7 @@ export function PreferenceControls({ expanded = false }: { expanded?: boolean })
             <ThemeIcon className="size-4 text-primary-deep" aria-hidden="true" />
             {expanded ? <span>{t(THEME_LABELS[theme])}</span> : null}
             <ChevronDown className="size-3.5 text-muted-foreground" aria-hidden="true" />
-          </button>
+          </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-48">
           <DropdownMenuLabel>{t("Theme")}</DropdownMenuLabel>

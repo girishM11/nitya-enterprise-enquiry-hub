@@ -10,23 +10,23 @@ type SiteImageProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "srcSet"
 
 /** Responsive WebP with the original image and a second industrial photo as fallbacks. */
 export function SiteImage({ image, sizes = "100vw", ...props }: SiteImageProps) {
-  const [failed, setFailed] = useState(false);
+  const [source, setSource] = useState<"responsive" | "original" | "fallback">("responsive");
 
-  useEffect(() => setFailed(false), [image.src]);
+  useEffect(() => setSource("responsive"), [image.src]);
 
-  if (failed) {
+  if (source === "fallback") {
     return <img {...props} src={FALLBACK_IMAGE.src} width={image.width} height={image.height} />;
   }
 
   return (
     <picture className="contents">
-      {image.srcSet ? <source type="image/webp" srcSet={image.srcSet} sizes={sizes} /> : null}
+      {source === "responsive" && image.srcSet ? <source type="image/webp" srcSet={image.srcSet} sizes={sizes} /> : null}
       <img
         {...props}
         src={image.src}
         width={image.width}
         height={image.height}
-        onError={() => setFailed(true)}
+        onError={() => setSource(source === "responsive" && image.srcSet ? "original" : "fallback")}
       />
     </picture>
   );

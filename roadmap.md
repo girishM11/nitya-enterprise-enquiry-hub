@@ -8,3 +8,4 @@
 - [ ] Add saved Light, Dark, and System theme choices
 - [ ] Centralize replaceable images, responsive sizes, and fallbacks
 - [ ] Verify all languages, themes, enquiries, and layouts on mobile, tablet, and desktop
+- [ ] Enhance the existing homepage imagery, typography, subtle parallax, and hover motion without changing content or branding

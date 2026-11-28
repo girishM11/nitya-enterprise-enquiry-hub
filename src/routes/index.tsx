@@ -13,6 +13,7 @@ import {
 
 import { CtaBand } from "@/components/site/CtaBand";
 import { Industries } from "@/components/site/Industries";
+import { ParallaxMedia } from "@/components/site/ParallaxMedia";
 import { usePreferences } from "@/components/site/PreferencesProvider";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Reveal } from "@/components/site/Reveal";
@@ -84,38 +85,39 @@ function Index() {
 
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-ink">
+      <section className="home-hero relative isolate overflow-hidden bg-ink">
+        <ParallaxMedia className="absolute inset-0 -z-20">
         <SiteImage
           image={SITE_IMAGES.hero}
           alt={t("Orange boom lifts and scissor lifts working on a steel structure at sunset")}
           sizes="100vw"
           fetchPriority="high"
-          className="absolute inset-0 -z-20 h-full w-full animate-slow-zoom object-cover"
+          className="h-full w-full object-cover object-[60%_center]"
         />
-        <div className="hero-overlay absolute inset-0 -z-10" />
+        </ParallaxMedia>
+        <div className="home-hero-overlay absolute inset-0 -z-10" />
 
-        <div className="container-site flex min-h-[min(calc(100svh-4.5rem),54rem)] flex-col justify-center py-20">
+        <div className="container-site flex min-h-[min(calc(100svh-8rem),46rem)] flex-col justify-center py-14 sm:py-20">
           <div className="max-w-3xl">
             <p className="eyebrow animate-rise text-primary">{t("Access Equipment · Rental · Sales · Service")}</p>
+            <p className="home-enterprise mt-5 animate-rise font-display text-lg font-bold text-ink-foreground sm:text-2xl">{COMPANY.name}</p>
             <h1
-              className="mt-6 animate-rise text-4xl leading-[1.05] font-black text-balance text-ink-foreground sm:text-6xl lg:text-7xl"
-              style={{ animationDelay: "100ms" }}
+              className="home-headline mt-4 animate-rise text-3xl leading-[1.12] font-black text-balance text-ink-foreground sm:text-5xl lg:text-6xl"
             >
               {t("Elevating Your Business with Reliable")} <span className="text-primary">{t("Access Solutions.")}</span>
             </h1>
             <p
-              className="mt-6 max-w-2xl animate-rise text-lg leading-relaxed text-ink-muted sm:text-xl"
-              style={{ animationDelay: "220ms" }}
+              className="home-intro mt-6 max-w-xl animate-rise text-base leading-relaxed text-ink-muted sm:text-lg"
             >
               {COMPANY.name} {t("supplies access and material handling equipment on rent and for sale — backed by maintenance, inspection and technical services for industrial and construction sites.")}
             </p>
-            <div className="mt-9 flex animate-rise flex-wrap gap-3" style={{ animationDelay: "340ms" }}>
-              <Button asChild variant="hero" size="xl">
+            <div className="home-actions mt-8 flex animate-rise flex-wrap gap-3">
+              <Button asChild variant="hero" size="xl" className="home-cta group">
                 <Link to="/products">
-                  {t("Explore Our Equipment")} <ArrowRight aria-hidden="true" />
+                  {t("Explore Our Equipment")} <ArrowRight className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
                 </Link>
               </Button>
-              <Button asChild variant="onDark" size="xl">
+              <Button asChild variant="onDark" size="xl" className="home-cta">
                 <Link to="/contact">{t("Get a Free Quote")}</Link>
               </Button>
             </div>
@@ -124,18 +126,20 @@ function Index() {
         <div className="hazard-stripe absolute inset-x-0 bottom-0 h-1.5" aria-hidden="true" />
       </section>
 
-      <section className="py-20 sm:py-28">
+      <section className="home-wash py-20 sm:py-28">
         <div className="container-site grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <Reveal className="relative">
+            <ParallaxMedia className="aspect-[4/3] w-full rounded-xl shadow-lift">
             <SiteImage
               image={SITE_IMAGES.yard}
               alt={t("Rows of scissor lifts and boom lifts in an equipment yard")}
               sizes="(min-width: 1024px) 45vw, 100vw"
               loading="lazy"
               decoding="async"
-              className="aspect-[4/3] w-full rounded-xl object-cover shadow-lift"
+              className="h-full w-full object-cover"
             />
-            <div className="absolute -right-3 -bottom-3 -z-10 h-full w-full rounded-xl border-2 border-primary" aria-hidden="true" />
+            </ParallaxMedia>
+            <div className="home-image-frame absolute -right-3 -bottom-3 -z-10 h-full w-full rounded-xl border border-primary/50" aria-hidden="true" />
           </Reveal>
           <Reveal delay={100}>
             <SectionHeading eyebrow={t("Who We Are")} title={t("Industrial equipment, supplied the professional way.")}>
@@ -153,7 +157,7 @@ function Index() {
         </div>
       </section>
 
-      <section className="bg-surface py-20 sm:py-28">
+      <section className="home-wash-reverse border-y border-border/60 py-20 sm:py-28">
         <div className="container-site">
           <Reveal>
             <SectionHeading eyebrow={t("Our Core Services")} title={t("Rent it, buy it, keep it running.")} />
@@ -163,7 +167,7 @@ function Index() {
               <Reveal key={service.title} delay={index * 70} className="h-full">
                 <Link
                   to={service.to}
-                  className="group flex h-full flex-col rounded-xl border border-border bg-card p-7 shadow-card transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-lift"
+                  className="group flex h-full flex-col rounded-xl border border-border bg-card/60 p-7 shadow-card transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/50 hover:bg-card hover:shadow-lift"
                 >
                   <span className="inline-flex size-12 items-center justify-center rounded-lg bg-ink text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
                     <service.icon className="size-6" aria-hidden="true" />
@@ -201,18 +205,18 @@ function Index() {
         </div>
       </section>
 
-      <section className="ink-grid bg-ink py-20 sm:py-28">
+      <section className="home-wash border-t border-border/60 py-20 sm:py-28">
         <div className="container-site">
           <Reveal>
-            <SectionHeading eyebrow={t("Why Choose Us")} title={t("Why choose NITYA ENTERPRISES?")} tone="dark" />
+            <SectionHeading eyebrow={t("Why Choose Us")} title={t("Why choose NITYA ENTERPRISES?")} />
           </Reveal>
           <div className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {WHY.map((item, index) => (
-              <Reveal key={item.title} delay={index * 60} className="flex gap-5 border-t border-ink-foreground/15 pt-7">
-                <item.icon className="size-7 shrink-0 text-primary" aria-hidden="true" />
+              <Reveal key={item.title} delay={index * 60} className="group flex gap-5 border-t border-border pt-7">
+                <item.icon className="size-7 shrink-0 text-primary-deep transition-transform duration-300 group-hover:-translate-y-1" aria-hidden="true" />
                 <div>
-                  <h3 className="text-lg font-bold text-ink-foreground">{t(item.title)}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{t(item.text)}</p>
+                  <h3 className="text-lg font-bold text-foreground">{t(item.title)}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{t(item.text)}</p>
                 </div>
               </Reveal>
             ))}
