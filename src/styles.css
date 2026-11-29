@@ -119,12 +119,35 @@
   --whatsapp: oklch(0.64 0.17 150);
   --whatsapp-foreground: oklch(0.99 0 0);
   --shadow-card: 0 1px 2px oklch(0.21 0.008 260 / 6%), 0 8px 24px -12px oklch(0.21 0.008 260 / 14%);
-  --shadow-lift: 0 2px 4px oklch(0.21 0.008 260 / 6%), 0 24px 48px -20px oklch(0.21 0.008 260 / 28%);
+  --shadow-lift:
+    0 2px 4px oklch(0.21 0.008 260 / 6%), 0 24px 48px -20px oklch(0.21 0.008 260 / 28%);
   --shadow-glow: 0 10px 30px -10px oklch(0.73 0.18 52 / 60%);
-  --home-wash: linear-gradient(130deg, oklch(0.73 0.18 52 / 4%), transparent 48%, oklch(0.24 0.008 260 / 3%));
-  --home-wash-reverse: linear-gradient(30deg, oklch(0.24 0.008 260 / 3%), transparent 55%, oklch(0.73 0.18 52 / 5%));
-  --home-hero-overlay: linear-gradient(90deg, oklch(0.16 0.008 260 / 91%) 0%, oklch(0.16 0.008 260 / 70%) 38%, oklch(0.16 0.008 260 / 8%) 100%), linear-gradient(0deg, oklch(0.16 0.008 260 / 35%), transparent 55%);
-  --home-cta-shine: linear-gradient(110deg, transparent 30%, oklch(1 0 0 / 22%) 50%, transparent 70%);
+  --home-wash: linear-gradient(
+    130deg,
+    oklch(0.73 0.18 52 / 4%),
+    transparent 48%,
+    oklch(0.24 0.008 260 / 3%)
+  );
+  --home-wash-reverse: linear-gradient(
+    30deg,
+    oklch(0.24 0.008 260 / 3%),
+    transparent 55%,
+    oklch(0.73 0.18 52 / 5%)
+  );
+  --home-hero-overlay:
+    linear-gradient(
+      90deg,
+      oklch(0.16 0.008 260 / 91%) 0%,
+      oklch(0.16 0.008 260 / 70%) 38%,
+      oklch(0.16 0.008 260 / 8%) 100%
+    ),
+    linear-gradient(0deg, oklch(0.16 0.008 260 / 35%), transparent 55%);
+  --home-cta-shine: linear-gradient(
+    110deg,
+    transparent 30%,
+    oklch(1 0 0 / 22%) 50%,
+    transparent 70%
+  );
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -142,8 +165,18 @@
 
 .dark {
   color-scheme: dark;
-  --home-wash: linear-gradient(130deg, oklch(0.76 0.17 55 / 5%), transparent 48%, oklch(1 0 0 / 2%));
-  --home-wash-reverse: linear-gradient(30deg, oklch(1 0 0 / 2%), transparent 55%, oklch(0.76 0.17 55 / 4%));
+  --home-wash: linear-gradient(
+    130deg,
+    oklch(0.76 0.17 55 / 5%),
+    transparent 48%,
+    oklch(1 0 0 / 2%)
+  );
+  --home-wash-reverse: linear-gradient(
+    30deg,
+    oklch(1 0 0 / 2%),
+    transparent 55%,
+    oklch(0.76 0.17 55 / 4%)
+  );
   --background: oklch(0.16 0.008 260);
   --foreground: oklch(0.984 0.003 247.858);
   --card: oklch(0.22 0.008 260);
@@ -231,14 +264,31 @@
   }
 }
 
-.home-wash { background: var(--home-wash); }
-.home-wash-reverse { background: var(--home-wash-reverse); }
-.home-hero-overlay { background: var(--home-hero-overlay); }
-.home-enterprise { animation-delay: 60ms; }
-.home-headline { animation-delay: 140ms; }
-.home-intro { animation-delay: 220ms; }
-.home-actions { animation-delay: 300ms; }
-.home-cta { position: relative; overflow: hidden; }
+.home-wash {
+  background: var(--home-wash);
+}
+.home-wash-reverse {
+  background: var(--home-wash-reverse);
+}
+.home-hero-overlay {
+  background: var(--home-hero-overlay);
+}
+.home-enterprise {
+  animation-delay: 60ms;
+}
+.home-headline {
+  animation-delay: 140ms;
+}
+.home-intro {
+  animation-delay: 220ms;
+}
+.home-actions {
+  animation-delay: 300ms;
+}
+.home-cta {
+  position: relative;
+  overflow: hidden;
+}
 .home-cta::after {
   content: "";
   position: absolute;
@@ -248,14 +298,26 @@
   transform: translateX(-110%);
   transition: transform 650ms ease;
 }
-.home-cta:hover::after, .home-cta:focus-visible::after { transform: translateX(110%); }
+.home-cta:hover::after,
+.home-cta:focus-visible::after {
+  transform: translateX(110%);
+}
 @media (min-width: 768px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .parallax-media-layer { transform: translate3d(0, var(--parallax-offset, 0px), 0) scale(1.08); }
-  .home-image-frame { animation: home-float 9s ease-in-out infinite; }
+  .parallax-media-layer {
+    transform: translate3d(0, var(--parallax-offset, 0px), 0) scale(1.08);
+  }
+  .home-image-frame {
+    animation: home-float 9s ease-in-out infinite;
+  }
 }
 @keyframes home-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
 }
 
 @keyframes page-in {
@@ -315,7 +377,12 @@
 
 @utility hero-overlay {
   background:
-    linear-gradient(90deg, oklch(0.16 0.008 260 / 90%) 0%, oklch(0.16 0.008 260 / 62%) 42%, oklch(0.16 0.008 260 / 8%) 100%),
+    linear-gradient(
+      90deg,
+      oklch(0.16 0.008 260 / 90%) 0%,
+      oklch(0.16 0.008 260 / 62%) 42%,
+      oklch(0.16 0.008 260 / 8%) 100%
+    ),
     linear-gradient(0deg, oklch(0.16 0.008 260 / 55%) 0%, transparent 35%);
 }
 

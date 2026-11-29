@@ -57,7 +57,9 @@ export function PreferenceControls({ expanded = false }: { expanded?: boolean })
               className="cursor-pointer justify-between py-2.5"
             >
               {LANGUAGE_NAMES[option]}
-              {language === option ? <Check className="text-primary-deep" aria-hidden="true" /> : null}
+              {language === option ? (
+                <Check className="text-primary-deep" aria-hidden="true" />
+              ) : null}
             </DropdownMenuItem>
           ))}
         </DropdownMenuContent>
@@ -91,7 +93,9 @@ export function PreferenceControls({ expanded = false }: { expanded?: boolean })
               >
                 <Icon aria-hidden="true" />
                 <span className="flex-1">{t(THEME_LABELS[option])}</span>
-                {theme === option ? <Check className="text-primary-deep" aria-hidden="true" /> : null}
+                {theme === option ? (
+                  <Check className="text-primary-deep" aria-hidden="true" />
+                ) : null}
               </DropdownMenuItem>
             );
           })}

@@ -42,7 +42,11 @@ export function SiteHeader() {
       )}
     >
       {loading ? (
-        <div className="absolute inset-x-0 top-0 h-0.5 overflow-hidden" role="progressbar" aria-label={t("Loading page")}>
+        <div
+          className="absolute inset-x-0 top-0 h-0.5 overflow-hidden"
+          role="progressbar"
+          aria-label={t("Loading page")}
+        >
           <div className="h-full w-1/3 animate-loading bg-primary" />
         </div>
       ) : null}
@@ -62,7 +66,10 @@ export function SiteHeader() {
               to={link.to}
               activeOptions={{ exact: link.to === "/" }}
               className="relative rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 hover:text-foreground hover:after:scale-x-100"
-              activeProps={{ className: "text-foreground after:scale-x-100", "aria-current": "page" }}
+              activeProps={{
+                className: "text-foreground after:scale-x-100",
+                "aria-current": "page",
+              }}
             >
               {t(link.label)}
             </Link>

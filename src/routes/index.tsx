@@ -69,12 +69,36 @@ const CORE_SERVICES = [
 ] as const;
 
 const WHY = [
-  { icon: ThumbsUp, title: "Quality Equipment", text: "Machines chosen and maintained for dependable work at height." },
-  { icon: CalendarClock, title: "Flexible Rental Solutions", text: "Rental terms shaped around your project schedule." },
-  { icon: ShieldCheck, title: "Commitment to Safety", text: "Safe working practice sits at the centre of what we supply." },
-  { icon: Headset, title: "Professional Support", text: "Direct, responsive help from enquiry through to site." },
-  { icon: Wrench, title: "Reliable Service", text: "Maintenance and inspection services under the same roof." },
-  { icon: Tag, title: "Rental or Purchase", text: "Hire what you need short-term, or buy for the long run." },
+  {
+    icon: ThumbsUp,
+    title: "Quality Equipment",
+    text: "Machines chosen and maintained for dependable work at height.",
+  },
+  {
+    icon: CalendarClock,
+    title: "Flexible Rental Solutions",
+    text: "Rental terms shaped around your project schedule.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Commitment to Safety",
+    text: "Safe working practice sits at the centre of what we supply.",
+  },
+  {
+    icon: Headset,
+    title: "Professional Support",
+    text: "Direct, responsive help from enquiry through to site.",
+  },
+  {
+    icon: Wrench,
+    title: "Reliable Service",
+    text: "Maintenance and inspection services under the same roof.",
+  },
+  {
+    icon: Tag,
+    title: "Rental or Purchase",
+    text: "Hire what you need short-term, or buy for the long run.",
+  },
 ] as const;
 
 const FEATURED = ["boom-lift", "scissor-lift", "spider-lift", "crane"];
@@ -87,34 +111,42 @@ function Index() {
     <>
       <section className="home-hero relative isolate overflow-hidden bg-ink">
         <ParallaxMedia className="absolute inset-0 -z-20">
-        <SiteImage
-          image={SITE_IMAGES.hero}
-          alt={t("Orange boom lifts and scissor lifts working on a steel structure at sunset")}
-          sizes="100vw"
-          fetchPriority="high"
-          className="h-full w-full object-cover object-[60%_center]"
-        />
+          <SiteImage
+            image={SITE_IMAGES.hero}
+            alt={t("Orange boom lifts and scissor lifts working on a steel structure at sunset")}
+            sizes="100vw"
+            fetchPriority="high"
+            className="h-full w-full object-cover object-[60%_center]"
+          />
         </ParallaxMedia>
         <div className="home-hero-overlay absolute inset-0 -z-10" />
 
-        <div className="container-site flex min-h-[min(calc(100svh-8rem),46rem)] flex-col justify-center py-14 sm:py-20">
+        <div className="container-site flex min-h-[min(calc(100svh-8rem),46rem)] flex-col justify-center py-10 sm:py-12">
           <div className="max-w-3xl">
-            <p className="eyebrow animate-rise text-primary">{t("Access Equipment · Rental · Sales · Service")}</p>
-            <p className="home-enterprise mt-5 animate-rise font-display text-lg font-bold text-ink-foreground sm:text-2xl">{COMPANY.name}</p>
-            <h1
-              className="home-headline mt-4 animate-rise text-3xl leading-[1.12] font-black text-balance text-ink-foreground sm:text-5xl lg:text-6xl"
-            >
-              {t("Elevating Your Business with Reliable")} <span className="text-primary">{t("Access Solutions.")}</span>
+            <p className="eyebrow animate-rise text-primary">
+              {t("Access Equipment · Rental · Sales · Service")}
+            </p>
+            <p className="home-enterprise mt-5 animate-rise font-display text-lg font-bold text-ink-foreground sm:text-2xl">
+              {COMPANY.name}
+            </p>
+            <h1 className="home-headline mt-4 animate-rise text-3xl leading-[1.12] font-black text-balance text-ink-foreground sm:text-5xl lg:text-6xl">
+              {t("Elevating Your Business with Reliable")}{" "}
+              <span className="text-primary">{t("Access Solutions.")}</span>
             </h1>
-            <p
-              className="home-intro mt-6 max-w-xl animate-rise text-base leading-relaxed text-ink-muted sm:text-lg"
-            >
-              {COMPANY.name} {t("supplies access and material handling equipment on rent and for sale — backed by maintenance, inspection and technical services for industrial and construction sites.")}
+            <p className="home-intro mt-6 max-w-xl animate-rise text-base leading-relaxed text-ink-muted sm:text-lg">
+              {COMPANY.name}{" "}
+              {t(
+                "supplies access and material handling equipment on rent and for sale — backed by maintenance, inspection and technical services for industrial and construction sites.",
+              )}
             </p>
             <div className="home-actions mt-8 flex animate-rise flex-wrap gap-3">
               <Button asChild variant="hero" size="xl" className="home-cta group">
                 <Link to="/products">
-                  {t("Explore Our Equipment")} <ArrowRight className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  {t("Explore Our Equipment")}{" "}
+                  <ArrowRight
+                    className="transition-transform group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
                 </Link>
               </Button>
               <Button asChild variant="onDark" size="xl" className="home-cta">
@@ -130,23 +162,35 @@ function Index() {
         <div className="container-site grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <Reveal className="relative">
             <ParallaxMedia className="aspect-[4/3] w-full rounded-xl shadow-lift">
-            <SiteImage
-              image={SITE_IMAGES.yard}
-              alt={t("Rows of scissor lifts and boom lifts in an equipment yard")}
-              sizes="(min-width: 1024px) 45vw, 100vw"
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover"
-            />
+              <SiteImage
+                image={SITE_IMAGES.yard}
+                alt={t("Rows of scissor lifts and boom lifts in an equipment yard")}
+                sizes="(min-width: 1024px) 45vw, 100vw"
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover"
+              />
             </ParallaxMedia>
-            <div className="home-image-frame absolute -right-3 -bottom-3 -z-10 h-full w-full rounded-xl border border-primary/50" aria-hidden="true" />
+            <div
+              className="home-image-frame absolute -right-3 -bottom-3 -z-10 h-full w-full rounded-xl border border-primary/50"
+              aria-hidden="true"
+            />
           </Reveal>
           <Reveal delay={100}>
-            <SectionHeading eyebrow={t("Who We Are")} title={t("Industrial equipment, supplied the professional way.")}>
-              {COMPANY.name} {t("is an industrial equipment rental and sales company based in")} {t(COMPANY.location)}. {t("We provide access equipment and material handling equipment to businesses that need to work at height safely and keep their projects moving.")}
+            <SectionHeading
+              eyebrow={t("Who We Are")}
+              title={t("Industrial equipment, supplied the professional way.")}
+            >
+              {COMPANY.name} {t("is an industrial equipment rental and sales company based in")}{" "}
+              {t(COMPANY.location)}.{" "}
+              {t(
+                "We provide access equipment and material handling equipment to businesses that need to work at height safely and keep their projects moving.",
+              )}
             </SectionHeading>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              {t("Whether you need a machine for a short job or want to own equipment outright, we offer both — along with the maintenance and inspection services to look after it.")}
+              {t(
+                "Whether you need a machine for a short job or want to own equipment outright, we offer both — along with the maintenance and inspection services to look after it.",
+              )}
             </p>
             <Button asChild variant="ink" size="xl" className="mt-8">
               <Link to="/about">
@@ -160,7 +204,10 @@ function Index() {
       <section className="home-wash-reverse border-y border-border/60 py-20 sm:py-28">
         <div className="container-site">
           <Reveal>
-            <SectionHeading eyebrow={t("Our Core Services")} title={t("Rent it, buy it, keep it running.")} />
+            <SectionHeading
+              eyebrow={t("Our Core Services")}
+              title={t("Rent it, buy it, keep it running.")}
+            />
           </Reveal>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {CORE_SERVICES.map((service, index) => (
@@ -173,10 +220,15 @@ function Index() {
                     <service.icon className="size-6" aria-hidden="true" />
                   </span>
                   <h3 className="mt-6 text-xl font-bold">{t(service.title)}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{t(service.text)}</p>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                    {t(service.text)}
+                  </p>
                   <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary-deep">
                     {t("Learn more")}
-                    <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+                    <ArrowRight
+                      className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
                   </span>
                 </Link>
               </Reveal>
@@ -188,7 +240,10 @@ function Index() {
       <section className="py-20 sm:py-28">
         <div className="container-site">
           <Reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <SectionHeading eyebrow={t("Featured Equipment")} title={t("Machines for work at height.")} />
+            <SectionHeading
+              eyebrow={t("Featured Equipment")}
+              title={t("Machines for work at height.")}
+            />
             <Button asChild variant="outline" size="xl" className="shrink-0">
               <Link to="/products">
                 {t("View all equipment")} <ArrowRight aria-hidden="true" />
@@ -208,15 +263,27 @@ function Index() {
       <section className="home-wash border-t border-border/60 py-20 sm:py-28">
         <div className="container-site">
           <Reveal>
-            <SectionHeading eyebrow={t("Why Choose Us")} title={t("Why choose NITYA ENTERPRISES?")} />
+            <SectionHeading
+              eyebrow={t("Why Choose Us")}
+              title={t("Why choose NITYA ENTERPRISES?")}
+            />
           </Reveal>
           <div className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {WHY.map((item, index) => (
-              <Reveal key={item.title} delay={index * 60} className="group flex gap-5 border-t border-border pt-7">
-                <item.icon className="size-7 shrink-0 text-primary-deep transition-transform duration-300 group-hover:-translate-y-1" aria-hidden="true" />
+              <Reveal
+                key={item.title}
+                delay={index * 60}
+                className="group flex gap-5 border-t border-border pt-7"
+              >
+                <item.icon
+                  className="size-7 shrink-0 text-primary-deep transition-transform duration-300 group-hover:-translate-y-1"
+                  aria-hidden="true"
+                />
                 <div>
                   <h3 className="text-lg font-bold text-foreground">{t(item.title)}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{t(item.text)}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                    {t(item.text)}
+                  </p>
                 </div>
               </Reveal>
             ))}
