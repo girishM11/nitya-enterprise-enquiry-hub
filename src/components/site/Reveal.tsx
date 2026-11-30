@@ -6,10 +6,12 @@ export function Reveal({
   children,
   className,
   delay = 0,
+  effect = "up",
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
+  effect?: "up" | "left" | "right";
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -34,7 +36,12 @@ export function Reveal({
   }, []);
 
   return (
-    <div ref={ref} className={cn("reveal", className)} style={{ transitionDelay: `${delay}ms` }}>
+    <div
+      ref={ref}
+      className={cn("reveal", className)}
+      data-effect={effect}
+      style={{ transitionDelay: `${delay}ms` }}
+    >
       {children}
     </div>
   );
