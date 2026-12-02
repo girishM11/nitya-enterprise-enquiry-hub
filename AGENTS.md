@@ -41,3 +41,4 @@ use the editor.
 - Browser preferences use one shared provider and a source-copy translation dictionary; persist language and theme only after hydration. Why: every page stays consistent without SSR mismatches.
 - Image imports and responsive variants live in one registry and render through `SiteImage`, with original and industrial-photo fallbacks. Why: images can be replaced without changing page layouts.
 - Decorative image parallax uses one frame-scheduled shared wrapper and stops on touch devices or reduced-motion settings. Why: scroll effects stay lightweight and accessible.
+- Clip horizontal animation overflow at the homepage boundary, not on the document. Why: directional entrances must not widen mobile layouts or disrupt sticky navigation.

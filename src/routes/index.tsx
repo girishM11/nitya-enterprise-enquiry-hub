@@ -109,7 +109,7 @@ function Index() {
   const featured = PRODUCTS.filter((product) => FEATURED.includes(product.slug));
 
   return (
-    <>
+    <div className="home-page overflow-x-clip">
       <section className="home-hero relative isolate overflow-hidden bg-ink">
         <ParallaxMedia className="home-hero-media absolute inset-0 -z-20">
           <SiteImage
@@ -305,6 +305,6 @@ function Index() {
       <div className="home-cta-band">
         <CtaBand />
       </div>
-    </>
+    </div>
   );
 }
