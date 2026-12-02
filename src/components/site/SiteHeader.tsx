@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { COMPANY, NAV_LINKS } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { headerHiddenAfterScroll } from "@/lib/navigation-motion";
 
 import { PreferenceControls } from "./PreferenceControls";
 import { usePreferences } from "./PreferencesProvider";
@@ -14,17 +15,28 @@ import { SITE_IMAGES } from "@/lib/images";
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const { t } = usePreferences();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const loading = useRouterState({ select: (s) => s.status === "pending" });
+  const overHero = pathname === "/" && !scrolled && !open;
 
   useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    let previousY = window.scrollY;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const currentY = Math.max(0, window.scrollY);
+      setScrolled(currentY > 48);
+      setHidden((current) => headerHiddenAfterScroll(previousY, currentY, current));
+      if (Math.abs(currentY - previousY) >= 8 || currentY <= 96) previousY = currentY;
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", onScroll); };
   }, []);
 
   useEffect(() => {
@@ -37,9 +49,11 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 border-b bg-background/90 backdrop-blur-md transition-shadow duration-300",
-        scrolled ? "border-border shadow-card" : "border-transparent",
+        "site-header sticky top-0 z-50 border-b transition-[transform,background-color,box-shadow] duration-500 ease-out",
+        overHero ? "border-transparent bg-transparent text-ink-foreground" : "border-border bg-background/85 text-foreground shadow-card backdrop-blur-md",
+        hidden && !open ? "-translate-y-full" : "translate-y-0",
       )}
+      onFocusCapture={() => setHidden(false)}
     >
       {loading ? (
         <div
@@ -51,10 +65,10 @@ export function SiteHeader() {
         </div>
       ) : null}
 
-      <div className="container-site flex h-[4.5rem] items-center justify-between gap-3">
-        <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label={COMPANY.name}>
-          <SiteImage image={SITE_IMAGES.logo} alt="" className="h-12 w-12" />
-          <span className="font-display text-base leading-none font-extrabold tracking-tight sm:text-lg">
+      <div className="container-site grid h-[4.5rem] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:flex sm:justify-between">
+        <Link to="/" className="flex min-w-0 items-center gap-2.5" aria-label={COMPANY.name}>
+          <SiteImage image={SITE_IMAGES.logo} alt="" className="h-12 w-12 shrink-0" />
+          <span className="min-w-0 font-display text-base leading-tight font-extrabold sm:text-lg">
             NITYA <span className="text-primary-deep">ENTERPRISES</span>
           </span>
         </Link>
@@ -65,9 +79,9 @@ export function SiteHeader() {
               key={link.to}
               to={link.to}
               activeOptions={{ exact: link.to === "/" }}
-              className="relative rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 hover:text-foreground hover:after:scale-x-100"
+              className={cn("relative rounded-md px-3 py-2 text-sm font-medium transition-colors after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 hover:after:scale-x-100", overHero ? "text-ink-muted hover:text-ink-foreground" : "text-muted-foreground hover:text-foreground")}
               activeProps={{
-                className: "text-foreground after:scale-x-100",
+                className: cn(overHero ? "text-ink-foreground" : "text-foreground", "after:scale-x-100"),
                 "aria-current": "page",
               }}
             >
@@ -76,16 +90,16 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <a
             href={COMPANY.phoneHref}
-            className="hidden items-center gap-2 text-sm font-semibold text-foreground md:flex xl:hidden 2xl:flex"
+            className="hidden items-center gap-2 text-sm font-semibold md:flex xl:hidden 2xl:flex"
           >
             <Phone className="size-4 text-primary-deep" aria-hidden="true" />
             {COMPANY.phone}
           </a>
           <div className="hidden sm:block">
-            <PreferenceControls />
+            <PreferenceControls overImage={overHero} />
           </div>
           <Button asChild variant="hero" className="hidden lg:inline-flex">
             <Link to="/contact">
@@ -93,9 +107,9 @@ export function SiteHeader() {
             </Link>
           </Button>
           <Button
-            variant="outline"
+            variant={overHero ? "onDark" : "outline"}
             type="button"
-            className="inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-border text-foreground xl:hidden"
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-md xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? t("Close menu") : t("Open menu")}

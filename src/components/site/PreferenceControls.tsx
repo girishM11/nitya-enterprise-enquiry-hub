@@ -26,7 +26,7 @@ const THEME_LABELS: Record<Theme, string> = {
   system: "System Default",
 };
 
-export function PreferenceControls({ expanded = false }: { expanded?: boolean }) {
+export function PreferenceControls({ expanded = false, overImage = false }: { expanded?: boolean; overImage?: boolean }) {
   const { language, theme, setLanguage, setTheme, t } = usePreferences();
   const ThemeIcon = THEME_ICONS[theme];
 
@@ -35,11 +35,11 @@ export function PreferenceControls({ expanded = false }: { expanded?: boolean })
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button
-            variant="outline"
+            variant={overImage ? "onDark" : "outline"}
             type="button"
             aria-label={t("Language")}
             className={cn(
-              "inline-flex h-11 items-center justify-center gap-2 rounded-md border border-border bg-background px-3 text-sm font-semibold text-foreground transition-colors hover:bg-accent",
+              "inline-flex h-11 items-center justify-center gap-2 rounded-md px-3 text-sm font-semibold transition-colors",
               expanded ? "w-full" : "min-w-11",
             )}
           >
@@ -68,11 +68,11 @@ export function PreferenceControls({ expanded = false }: { expanded?: boolean })
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button
-            variant="outline"
+            variant={overImage ? "onDark" : "outline"}
             type="button"
             aria-label={t("Theme")}
             className={cn(
-              "inline-flex h-11 items-center justify-center gap-2 rounded-md border border-border bg-background px-3 text-sm font-semibold text-foreground transition-colors hover:bg-accent",
+              "inline-flex h-11 items-center justify-center gap-2 rounded-md px-3 text-sm font-semibold transition-colors",
               expanded ? "w-full" : "min-w-11",
             )}
           >

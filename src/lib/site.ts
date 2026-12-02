@@ -200,3 +200,13 @@ export const SERVICE_OPTIONS = [
 ] as const;
 
 export const EQUIPMENT_OPTIONS = [...PRODUCTS.map((p) => p.name), "Other / Not sure"] as const;
+
+/** Illustrations are never presented as evidence of completed company work. */
+export const PROJECT_GALLERY = [
+  { id: "boom", title: "Boom Lift", category: "machines", image: boomLift, alt: "Boom Lift", illustrative: true },
+  { id: "yard", title: "Equipment Yard", category: "sites", image: SITE_IMAGES.yard, alt: "Rows of scissor lifts and boom lifts in an equipment yard", illustrative: true },
+  { id: "scissor", title: "Scissor Lift", category: "machines", image: scissorLift, alt: "Scissor Lift", illustrative: true },
+  { id: "crane", title: "Crane", category: "machines", image: crane, alt: "Crane", illustrative: true },
+  { id: "industrial", title: "Industrial Site", category: "sites", image: SITE_IMAGES.industries, alt: "Industrial Site", illustrative: true },
+  { id: "spider", title: "Spider Lift", category: "machines", image: spiderLift, alt: "Spider Lift", illustrative: true },
+] satisfies { id: string; title: string; category: "machines" | "sites" | "completed"; image: ImageAsset; alt: string; illustrative: boolean }[];

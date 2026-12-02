@@ -4,6 +4,7 @@ import { ArrowRight, CalendarClock, Headset, ShieldCheck, Smile, ThumbsUp, Wrenc
 import { CtaBand } from "@/components/site/CtaBand";
 import { Industries } from "@/components/site/Industries";
 import { PageHero } from "@/components/site/PageHero";
+import { ProjectGallery } from "@/components/site/ProjectGallery";
 import { usePreferences } from "@/components/site/PreferencesProvider";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
@@ -105,6 +106,7 @@ function About() {
         </div>
       </section>
 
+      <ProjectGallery />
       <Industries />
       <CtaBand title="Let's talk about your requirement." />
     </>

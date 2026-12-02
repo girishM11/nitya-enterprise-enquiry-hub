@@ -11,3 +11,7 @@
 - [x] Verify all languages, themes, enquiries, and layouts on mobile, tablet, and desktop
 - [x] Enhance the existing homepage imagery, typography, subtle parallax, and hover motion without changing content or branding
 - [ ] Add automatic hero entrances, richer scroll reveals, and subtle homepage interactions with reduced-motion support
+- [ ] Upgrade the homepage hero with screen-filling industrial imagery and staggered side entrances
+- [ ] Add an About Us project gallery (real project/site photos await owner uploads; label existing equipment images illustrative)
+- [ ] Make the transparent navbar hide on upward scroll and reappear on downward scroll
+- [ ] Verify the updated hero, gallery and navigation across screen sizes and motion preferences
