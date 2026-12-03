@@ -10,8 +10,9 @@
 - [x] Centralize replaceable images, responsive sizes, and fallbacks
 - [x] Verify all languages, themes, enquiries, and layouts on mobile, tablet, and desktop
 - [x] Enhance the existing homepage imagery, typography, subtle parallax, and hover motion without changing content or branding
-- [ ] Add automatic hero entrances, richer scroll reveals, and subtle homepage interactions with reduced-motion support
-- [ ] Upgrade the homepage hero with screen-filling industrial imagery and staggered side entrances
-- [ ] Add an About Us project gallery (real project/site photos await owner uploads; label existing equipment images illustrative)
-- [ ] Make the transparent navbar hide on upward scroll and reappear on downward scroll
-- [ ] Verify the updated hero, gallery and navigation across screen sizes and motion preferences
+- [x] Add automatic hero entrances, richer scroll reveals, and subtle homepage interactions with reduced-motion support
+- [x] Upgrade the homepage hero with screen-filling industrial imagery and staggered side entrances
+- [x] Add an About Us gallery with clearly labelled illustrative equipment/site images and an accessible lightbox
+- [ ] Add verified completed-project and site photos — blocked on owner uploads
+- [x] Make the transparent navbar hide on upward scroll and reappear on downward scroll
+- [x] Verify the updated hero, gallery and navigation across screen sizes and motion preferences

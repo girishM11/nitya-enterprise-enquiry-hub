@@ -1,5 +1,25 @@
 // Human-authored Hindi and Marathi translations. English source copy remains the key.
 export const translations: Record<string, { hi: string; mr: string }> = {
+  "Project Gallery": { hi: "प्रोजेक्ट गैलरी", mr: "प्रकल्प गॅलरी" },
+  "Equipment. Sites. Work in focus.": { hi: "उपकरण, कार्यस्थल और काम की झलक।", mr: "उपकरणे, कार्यस्थळे आणि कामाची झलक." },
+  "Images shown are illustrative. Verified project and site photos will be added when provided by NITYA ENTERPRISES.": { hi: "दिखाए गए चित्र उदाहरणात्मक हैं। NITYA ENTERPRISES से मिलने पर सत्यापित प्रोजेक्ट और कार्यस्थल के फोटो जोड़े जाएंगे।", mr: "दाखवलेली छायाचित्रे उदाहरणात्मक आहेत. NITYA ENTERPRISES कडून मिळाल्यावर सत्यापित प्रकल्प व कार्यस्थळांची छायाचित्रे जोडली जातील." },
+  "All Photos": { hi: "सभी फोटो", mr: "सर्व छायाचित्रे" },
+  "Machines": { hi: "मशीनें", mr: "यंत्रे" },
+  "Site Photos": { hi: "कार्यस्थल के फोटो", mr: "कार्यस्थळाची छायाचित्रे" },
+  "Completed Projects": { hi: "पूर्ण प्रोजेक्ट", mr: "पूर्ण झालेले प्रकल्प" },
+  "Gallery categories": { hi: "गैलरी श्रेणियाँ", mr: "गॅलरीचे प्रकार" },
+  "View photo": { hi: "फोटो देखें", mr: "छायाचित्र पाहा" },
+  "Illustrative": { hi: "उदाहरणात्मक", mr: "उदाहरणात्मक" },
+  "Equipment Yard": { hi: "उपकरण यार्ड", mr: "उपकरणांचे आवार" },
+  "Industrial Site": { hi: "औद्योगिक कार्यस्थल", mr: "औद्योगिक कार्यस्थळ" },
+  "Completed-project photos are awaiting the company’s approved images.": { hi: "पूर्ण प्रोजेक्ट के लिए कंपनी के स्वीकृत फोटो की प्रतीक्षा है।", mr: "पूर्ण प्रकल्पांसाठी कंपनीच्या मंजूर छायाचित्रांची प्रतीक्षा आहे." },
+  "Illustrative image — not a verified completed project.": { hi: "उदाहरणात्मक चित्र — सत्यापित पूर्ण प्रोजेक्ट नहीं।", mr: "उदाहरणात्मक छायाचित्र — सत्यापित पूर्ण प्रकल्प नाही." },
+  "Previous photo": { hi: "पिछला फोटो", mr: "मागील छायाचित्र" },
+  "Next photo": { hi: "अगला फोटो", mr: "पुढील छायाचित्र" },
+  "Previous image": { hi: "पिछला चित्र", mr: "मागील चित्र" },
+  "Next image": { hi: "अगला चित्र", mr: "पुढील चित्र" },
+  "Boom & Scissor Lifts": { hi: "बूम और सिज़र लिफ्ट", mr: "बूम आणि सिझर लिफ्ट" },
+  "Crane & Spider Lift": { hi: "क्रेन और स्पाइडर लिफ्ट", mr: "क्रेन आणि स्पायडर लिफ्ट" },
   "Home": {
     "hi": "होम",
     "mr": "मुख्यपृष्ठ"

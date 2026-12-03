@@ -54,3 +54,22 @@ export const SITE_IMAGES = {
 } satisfies Record<string, ImageAsset>;
 
 export const FALLBACK_IMAGE = SITE_IMAGES.boomLift;
+
+const heroPointers = import.meta.glob<{ url: string }>("../assets/hero-scenes/*.asset.json", { eager: true, import: "default" });
+function heroScene(name: string): ImageAsset {
+  const original = heroPointers[`../assets/hero-scenes/${name}-3840.webp.asset.json`];
+  if (!original) return SITE_IMAGES.hero;
+  return {
+    src: original.url,
+    srcSet: [768, 1536, 2560, 3840].map((width) => {
+      const asset = heroPointers[`../assets/hero-scenes/${name}-${width}.webp.asset.json`];
+      return asset ? `${asset.url} ${width}w` : "";
+    }).filter(Boolean).join(", "),
+    width: 3840,
+    height: 2143,
+  };
+}
+export const HERO_SCENES = [
+  { image: heroScene("industrial-access"), label: "Boom & Scissor Lifts" },
+  { image: heroScene("industrial-lifting"), label: "Crane & Spider Lift" },
+] as const;

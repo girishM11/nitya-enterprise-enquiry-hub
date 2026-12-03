@@ -29,8 +29,9 @@ export function SiteHeader() {
     const update = () => {
       frame = 0;
       const currentY = Math.max(0, window.scrollY);
+      const lastY = previousY;
       setScrolled(currentY > 48);
-      setHidden((current) => headerHiddenAfterScroll(previousY, currentY, current));
+      setHidden((current) => headerHiddenAfterScroll(lastY, currentY, current));
       if (Math.abs(currentY - previousY) >= 8 || currentY <= 96) previousY = currentY;
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };

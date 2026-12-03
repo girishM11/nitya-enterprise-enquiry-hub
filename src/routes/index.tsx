@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import { CtaBand } from "@/components/site/CtaBand";
+import { HeroMedia } from "@/components/site/HeroMedia";
 import { Industries } from "@/components/site/Industries";
 import { ParallaxMedia } from "@/components/site/ParallaxMedia";
 import { usePreferences } from "@/components/site/PreferencesProvider";
@@ -111,20 +112,11 @@ function Index() {
   return (
     <div className="home-page overflow-x-clip">
       <section className="home-hero relative isolate overflow-hidden bg-ink">
-        <ParallaxMedia className="home-hero-media absolute inset-0 -z-20">
-          <SiteImage
-            image={SITE_IMAGES.hero}
-            alt={t("Orange boom lifts and scissor lifts working on a steel structure at sunset")}
-            sizes="100vw"
-            fetchPriority="high"
-            className="home-hero-image h-full w-full object-cover object-[60%_center]"
-          />
-        </ParallaxMedia>
+        <HeroMedia />
         <div className="home-hero-overlay absolute inset-0 -z-10" />
         <div className="home-hero-grid absolute inset-0 -z-10" aria-hidden="true" />
-        <div className="home-hero-ambient absolute -z-10" aria-hidden="true" />
 
-        <div className="home-hero-content container-site flex min-h-[min(calc(100svh-8rem),46rem)] flex-col justify-center py-10 sm:py-12">
+        <div className="home-hero-content container-site flex min-h-[calc(100svh-2rem)] flex-col justify-center pt-24 pb-24">
           <div className="max-w-3xl">
             <p className="home-enter home-eyebrow eyebrow text-primary">
               {t("Access Equipment · Rental · Sales · Service")}
@@ -132,7 +124,7 @@ function Index() {
             <p className="home-enter home-enterprise mt-5 font-display text-lg font-bold text-ink-foreground sm:text-2xl">
               {COMPANY.name}
             </p>
-            <h1 className="home-enter home-headline mt-4 text-3xl leading-[1.12] font-black text-balance text-ink-foreground sm:text-5xl lg:text-6xl">
+            <h1 className="home-enter home-headline mt-4 text-3xl leading-[1.12] font-black text-balance text-ink-foreground sm:text-5xl xl:text-6xl">
               {t("Elevating Your Business with Reliable")}{" "}
               <span className="text-primary">{t("Access Solutions.")}</span>
             </h1>
@@ -142,7 +134,7 @@ function Index() {
                 "supplies access and material handling equipment on rent and for sale — backed by maintenance, inspection and technical services for industrial and construction sites.",
               )}
             </p>
-            <div className="home-enter home-actions mt-8 flex flex-wrap gap-3">
+            <div className="home-enter home-actions mt-8 grid gap-3 sm:flex sm:flex-wrap">
               <Button asChild variant="hero" size="xl" className="home-cta group">
                 <Link to="/products">
                   {t("Explore Our Equipment")}{" "}
@@ -158,7 +150,7 @@ function Index() {
             </div>
           </div>
         </div>
-        <div className="home-scroll-cue absolute right-8 bottom-8 z-10 hidden flex-col items-center gap-2 text-primary md:flex" aria-hidden="true">
+        <div className="home-scroll-cue absolute left-8 bottom-6 z-10 hidden flex-col items-center gap-2 text-primary md:flex" aria-hidden="true">
           <span className="home-scroll-line" />
           <ArrowDown className="home-scroll-arrow size-4" />
         </div>

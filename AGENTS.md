@@ -42,3 +42,6 @@ use the editor.
 - Image imports and responsive variants live in one registry and render through `SiteImage`, with original and industrial-photo fallbacks. Why: images can be replaced without changing page layouts.
 - Decorative image parallax uses one frame-scheduled shared wrapper and stops on touch devices or reduced-motion settings. Why: scroll effects stay lightweight and accessible.
 - Clip horizontal animation overflow at the homepage boundary, not on the document. Why: directional entrances must not widen mobile layouts or disrupt sticky navigation.
+- Hero scenes use CDN-backed responsive image sets and a manual crossfade selector. Why: full-resolution imagery remains lightweight and visitors control changes.
+- Gallery records stay in the shared site data with an explicit illustrative flag and a shared lightbox. Why: machine illustrations must not imply verified project history.
+- Navbar direction is computed by a tested pure function and applied through frame-scheduled scrolling. Why: the requested direction remains consistent without scroll jitter.
