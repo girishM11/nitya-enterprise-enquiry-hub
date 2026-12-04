@@ -1,5 +1,10 @@
 # Roadmap
 
+- [x] Download and verify every hosted hero image, then organize all site images under public/assets
+- [x] Replace asset-pointer imports and all remaining hosted URLs with local paths
+- [x] Verify every page, responsive image, animation, and enquiry flow without image 404s
+- [x] Commit the standalone image migration
+
 - [x] Use the uploaded working image as the initial hero background, preserving image controls
 - [x] Refine website-wide entrances and scroll animations with reduced-motion support
 - [x] Verify uploaded imagery, animations, navigation and mobile layout

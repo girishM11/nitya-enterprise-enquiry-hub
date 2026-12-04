@@ -39,10 +39,10 @@ use the editor.
 - The site is frontend-only; forms hand off to WhatsApp via `wa.me`. Why: no server needed for version one.
 - Shared page pieces live in `src/components/site/`; colours and motion come from tokens in `src/styles.css`. Why: visual consistency.
 - Browser preferences use one shared provider and a source-copy translation dictionary; persist language and theme only after hydration. Why: every page stays consistent without SSR mismatches.
-- Image imports and responsive variants live in one registry and render through `SiteImage`, with original and industrial-photo fallbacks. Why: images can be replaced without changing page layouts.
+- Image paths and responsive variants live in one registry and render through `SiteImage`, with all files stored under `public/assets` and original/industrial-photo fallbacks. Why: local images work after cloning and can be replaced without changing page layouts.
 - Decorative image parallax uses one frame-scheduled shared wrapper and stops on touch devices or reduced-motion settings. Why: scroll effects stay lightweight and accessible.
 - Clip horizontal animation overflow at the homepage boundary, not on the document. Why: directional entrances must not widen mobile layouts or disrupt sticky navigation.
-- Hero scenes use CDN-backed responsive image sets, prioritize the owner's selected background first, and derive the manual crossfade count from the registry. Why: uploaded backgrounds load first without breaking existing scene controls.
+- Hero scenes use local responsive image sets, prioritize the owner's selected background first, and derive the manual crossfade count from the registry. Why: uploaded backgrounds load first without breaking existing scene controls.
 - Shared page introductions and scroll reveals use CSS motion with reduced-motion overrides. Why: entrances remain consistent across pages without adding animation dependencies.
 - Gallery records stay in the shared site data with an explicit illustrative flag and a shared lightbox. Why: machine illustrations must not imply verified project history.
 - Navbar direction is computed by a tested pure function and applied through frame-scheduled scrolling. Why: the requested direction remains consistent without scroll jitter.
