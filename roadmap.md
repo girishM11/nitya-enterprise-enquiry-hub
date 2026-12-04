@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Use the uploaded working image as the initial hero background, preserving image controls
+- [x] Refine website-wide entrances and scroll animations with reduced-motion support
+- [x] Verify uploaded imagery, animations, navigation and mobile layout
+
 - [x] Design system, header, footer, shared pieces
 - [x] Pages: Home, About, Products, Rental Services, Sales, Other Services, Contact
 - [x] Enquiry form sends to WhatsApp (+91 9137873236) — confirmed by user

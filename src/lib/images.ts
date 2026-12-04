@@ -11,6 +11,8 @@ import scissorLift from "@/assets/scissor-lift.jpg";
 import spiderLift from "@/assets/spider-lift.jpg";
 import verticalMast from "@/assets/vertical-mast.jpg";
 import yard from "@/assets/yard.jpg";
+import workingBackground from "@/assets/hero-scenes/nitya-working-1672.webp.asset.json";
+import workingBackgroundMobile from "@/assets/hero-scenes/nitya-working-768.webp.asset.json";
 
 const responsiveUrls = import.meta.glob("../assets/responsive/*.webp", {
   eager: true,
@@ -70,6 +72,15 @@ function heroScene(name: string): ImageAsset {
   };
 }
 export const HERO_SCENES = [
+  {
+    image: {
+      src: workingBackground.url,
+      srcSet: `${workingBackgroundMobile.url} 768w, ${workingBackground.url} 1672w`,
+      width: 1672,
+      height: 941,
+    },
+    label: "Boom & Scissor Lifts",
+  },
   { image: heroScene("industrial-access"), label: "Boom & Scissor Lifts" },
   { image: heroScene("industrial-lifting"), label: "Crane & Spider Lift" },
 ] as const;

@@ -29,21 +29,19 @@ export function PageHero({
       <div className="hero-overlay absolute inset-0 -z-10" />
       <div className="container-site py-20 sm:py-28 lg:py-32">
         <div className="max-w-2xl">
-          <p className="eyebrow animate-rise text-primary">{eyebrow}</p>
+          <p className="eyebrow home-enter home-eyebrow text-primary">{eyebrow}</p>
           <h1
-            className="mt-5 animate-rise text-4xl font-extrabold text-balance text-ink-foreground sm:text-5xl lg:text-6xl"
-            style={{ animationDelay: "80ms" }}
+            className="home-enter home-headline mt-5 text-4xl font-extrabold text-balance text-ink-foreground sm:text-5xl lg:text-6xl"
           >
             {title}
           </h1>
           <p
-            className="mt-5 animate-rise text-lg leading-relaxed text-ink-muted"
-            style={{ animationDelay: "160ms" }}
+            className="home-enter home-intro mt-5 text-lg leading-relaxed text-ink-muted"
           >
             {text}
           </p>
           {children ? (
-            <div className="mt-8 flex animate-rise flex-wrap gap-3" style={{ animationDelay: "240ms" }}>
+            <div className="home-enter home-actions mt-8 flex flex-wrap gap-3">
               {children}
             </div>
           ) : null}
